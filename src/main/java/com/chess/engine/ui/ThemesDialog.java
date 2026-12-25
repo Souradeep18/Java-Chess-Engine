@@ -18,7 +18,7 @@ public class ThemesDialog {
     private ThemesDialog() {
     }
 
-    /* Opens the window (modal). {@code onSaved} runs after the new theme has been saved. */
+    /* Opens the window (modal). "onSaved" runs after the new theme has been saved. */
     public static void open(Window owner, Runnable onSaved) {
         JDialog dialog = new JDialog(owner, "Themes", Dialog.ModalityType.APPLICATION_MODAL);
         dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);

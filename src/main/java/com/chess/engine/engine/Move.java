@@ -81,9 +81,9 @@ public class Move {
         this.isCapture = capture;
     }
 
-    /**
-     * Essential for Transposition Table key matching, Killer Move comparisons, 
-     * and History Heuristic table lookups in ChessEngine.java.
+    /*
+      Essential for Transposition Table key matching, Killer Move comparisons, 
+      and History Heuristic table lookups in ChessEngine.java.
      */
     @Override
     public boolean equals(Object o) {

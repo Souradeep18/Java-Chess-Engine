@@ -78,7 +78,7 @@ public class MoveGenerator {
         return legal;
     }
 
-    /** True when the two squares share a rank, a file or a diagonal. */
+    /* True when the two squares share a rank, a file or a diagonal. */
     private static boolean aligned(int a, int b) {
         int df = (a & 7) - (b & 7);
         int dr = (a >> 3) - (b >> 3);
@@ -551,9 +551,9 @@ public class MoveGenerator {
         return !(board.isHorde() && whiteKing);
     }
 
-    /**
-     * Ray-based attack test: looks outwards from the target square instead of generating the
-     * attacks of every enemy piece (several times faster).
+    /*
+      Ray-based attack test: looks outwards from the target square instead of generating the
+      attacks of every enemy piece (several times faster).
      */
     public static boolean isSquareAttacked(Board board, int square, boolean byWhite) {
 

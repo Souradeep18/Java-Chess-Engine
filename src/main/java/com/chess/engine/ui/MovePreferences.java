@@ -75,7 +75,7 @@ public final class MovePreferences {
         return index >= 0 && index < values.length ? values[index] : fallback;
     }
 
-    /** True when a pawn reaching the last rank always becomes a queen, without asking. */
+    /* True when a pawn reaching the last rank always becomes a queen, without asking. */
     public static boolean isAutoQueen() {
         load();
         return autoQueen;
@@ -130,7 +130,7 @@ public final class MovePreferences {
         for (Runnable r : toTell) r.run();
     }
 
-    /** Back to the defaults (Auto-Queen off, premoves disabled, click and drag). */
+    /* Back to the defaults (Auto-Queen off, premoves disabled, click and drag). */
     public static void resetToDefaults() {
         set(false, PremoveMode.DISABLED, PieceMovement.BOTH);
     }

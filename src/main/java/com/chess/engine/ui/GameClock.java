@@ -32,7 +32,7 @@ public class GameClock {
         lastNano = System.nanoTime();
     }
 
-    /** Stops the running clock, charging the elapsed time. */
+    /* Stops the running clock, charging the elapsed time. */
     synchronized void stop() {
         if (running >= 0 && !unlimited) {
             remaining[running] -= (System.nanoTime() - lastNano) / 1_000_000L;
@@ -53,7 +53,7 @@ public class GameClock {
     }
 
     /*
-      Like {@link #moved(int)}, but the move is charged exactly {@code chargeMs} milliseconds, whatever time
+      Like #moved(int), but the move is charged exactly "chargeMs" milliseconds, whatever time
       really passed (used for premoves). The increment is still added.
      */
     synchronized void moved(int mover, long chargeMs) {

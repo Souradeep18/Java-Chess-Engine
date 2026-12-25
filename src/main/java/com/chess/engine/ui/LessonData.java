@@ -23,17 +23,17 @@ public class LessonData {
             this.arrows = arrows;
         }
 
-        /** Free play: click a piece to see its moves. */
+        /* Free play: click a piece to see its moves. */
         static Diagram explore(String caption, String fen, String marks) {
             return new Diagram(MiniBoard.Mode.EXPLORE, caption, fen, new String[0], marks, null);
         }
 
-        /** A prepared sequence, stepped through with the arrow buttons. */
+        /* A prepared sequence, stepped through with the arrow buttons. */
         static Diagram line(String caption, String fen, String uciMoves, String marks) {
             return new Diagram(MiniBoard.Mode.LINE, caption, fen, uciMoves.trim().split("\\s+"), marks, null);
         }
 
-        /** A static diagram with highlighted squares and arrows. */
+        /* A static diagram with highlighted squares and arrows. */
         static Diagram fixed(String caption, String fen, String marks, String arrows) {
             return new Diagram(MiniBoard.Mode.FIXED, caption, fen, new String[0], marks, arrows);
         }

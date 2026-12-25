@@ -16,7 +16,7 @@ import java.util.List;
 @SuppressWarnings("serial")
 public class NavBar extends JPanel {
 
-    /** What the navbar can ask the main window to do. */
+    /* What the navbar can ask the main window to do. */
     public interface Listener {
         void onPlay();
         void onPuzzles();
@@ -73,7 +73,7 @@ public class NavBar extends JPanel {
         add(toolsButton);
     }
 
-    /** Highlights the section that is on screen (PLAY, PUZZLES, LEARN, TOOLS or none). */
+    /* Highlights the section that is on screen (PLAY, PUZZLES, LEARN, TOOLS or none). */
     public void setActiveSection(String name) {
         active = null;
         for (NavButton b : buttons) {
@@ -212,7 +212,7 @@ public class NavBar extends JPanel {
         }
     }
 
-    /** Menu entry with a bright title and a dim one-line description. */
+    /* Menu entry with a bright title and a dim one-line description. */
     private static final class DarkItem extends JMenuItem {
         private final String title;
         private final String subtitle;
@@ -250,7 +250,7 @@ public class NavBar extends JPanel {
         }
     }
 
-    /** A tiny knight glyph for the Tools menu (the old button used an emoji). */
+    /* A tiny knight glyph for the Tools menu (the old button used an emoji). */
     private static final class KnightIcon implements Icon {
         @Override public int getIconWidth() { return 22; }
         @Override public int getIconHeight() { return 22; }

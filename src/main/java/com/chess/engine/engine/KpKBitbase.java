@@ -151,13 +151,13 @@ final class KpkBitbase {
         return WIN;
     }
 
-    /**
-     @param attKing        square of the king that owns the pawn
-     @param attPawn        square of the pawn
-     @param defKing        square of the lone king
-     @param attackerToMove whose turn it is
-     @param attackerIsWhite true when the pawn moves towards rank 8
-     @return true when the side with the pawn wins with best play
+    /*
+      attKing        square of the king that owns the pawn
+      attPawn        square of the pawn
+      defKing        square of the lone king
+      attackerToMove whose turn it is
+      attackerIsWhite true when the pawn moves towards rank 8
+      true when the side with the pawn wins with best play
      */
     static boolean isWin(int attKing, int attPawn, int defKing, boolean attackerToMove, boolean attackerIsWhite) {
         build();

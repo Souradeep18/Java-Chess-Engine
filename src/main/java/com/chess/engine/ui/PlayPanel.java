@@ -45,7 +45,7 @@ public class PlayPanel extends JPanel {
     private String resultPgn = "*";
     private Consumer<GameRecord> analysisHandler;
 
-    /** A finished (or running) game as the Analysis Board needs it. */
+    /* A finished (or running) game as the Analysis Board needs it. */
     public static final class GameRecord {
         public final Board start;
         public final List<Move> moves;
@@ -140,7 +140,7 @@ public class PlayPanel extends JPanel {
         });
     }
 
-    // ------------------------------------------------------------------ looking at earlier positions
+    // looking at earlier positions
 
     private boolean atLive() {
         return viewIndex == positions.size() - 1;
@@ -197,7 +197,7 @@ public class PlayPanel extends JPanel {
     /* Premove time charge for the move being committed (-1: the real elapsed time). */
     private long premoveCharge = -1;
 
-    /** Premoves are allowed for the human side while a game runs and Move Preferences allows them. */
+    /* Premoves are allowed for the human side while a game runs and Move Preferences allows them. */
     private void syncPremoves() {
         boolean on = MovePreferences.premovesEnabled() && !over && cfg != null && atLive();
         board.setPremoveSide(on ? Boolean.valueOf(humanWhite) : null);
@@ -434,7 +434,7 @@ public class PlayPanel extends JPanel {
         }
     }
 
-    /** Stops timers and the engine (the screen is being left). */
+    /* Stops timers and the engine (the screen is being left). */
     public void deactivate() {
         // a running game keeps its clocks, so the player cannot gain time by leaving; nothing to stop here
     }
@@ -566,10 +566,10 @@ public class PlayPanel extends JPanel {
         worker.execute();
     }
 
-    /**
-     * How long the engine may think. A small share of its remaining time plus most of the increment, never
-     * more than 1/25 of the clock (the full engine may extend a search to about twice the request), and a
-     * very small budget when it is nearly out of time.
+    /*
+      How long the engine may think. A small share of its remaining time plus most of the increment, never
+      more than 1/25 of the clock (the full engine may extend a search to about twice the request), and a
+      very small budget when it is nearly out of time.
      */
     private long thinkTime(long remaining) {
         if (cfg.unlimited) return 4000;
@@ -582,7 +582,7 @@ public class PlayPanel extends JPanel {
 
     //  end of game
 
-    /* Returns true when the game is over. {@code mover} is the side that just moved (0 white, 1 black). */
+    /* Returns true when the game is over. "mover" is the side that just moved (0 white, 1 black). */
     private boolean checkGameEnd(Board after, int mover) {
         // variant wins first: a king blown up, three checks, a king on the hill or on the eighth rank, ...
         if (after.isAtomic()) {
@@ -856,7 +856,7 @@ public class PlayPanel extends JPanel {
         topCaptured.setFont(new Font("Segoe UI Symbol", Font.PLAIN, 16));
     }
 
-    /** A digital clock face. */
+    /* A digital clock face. */
     private static final class ClockLabel extends JComponent {
         private String text = "--:--";
         private boolean active;

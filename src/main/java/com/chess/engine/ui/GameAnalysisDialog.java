@@ -19,11 +19,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.IntConsumer;
 
-/**
- * The game review window: the advantage graph (white area = how well White stands, one dot per move coloured
- * by its quality), the accuracy of both players and the number of moves of every kind.
- * The analysis runs in the background and the window fills up while it goes; clicking the graph shows that
- * position on the board.
+/*
+  The game review window: the advantage graph (white area = how well White stands, one dot per move coloured
+  by its quality), the accuracy of both players and the number of moves of every kind.
+  The analysis runs in the background and the window fills up while it goes; clicking the graph shows that
+  position on the board.
  */
 @SuppressWarnings("serial")
 public class GameAnalysisDialog extends JDialog {
@@ -70,8 +70,8 @@ public class GameAnalysisDialog extends JDialog {
     private SwingWorker<Void, GameReview> worker;
     private ReviewMode currentReviewMode = ReviewMode.BOTH;
 
-    /**
-     * @param onSelectPly called with the number of moves played (0 = start) when a point of the graph is clicked
+    /*
+      onSelectPly called with the number of moves played (0 = start) when a point of the graph is clicked
      */
     public GameAnalysisDialog(Frame owner, PgnGame game, IntConsumer onSelectPly) {
         super(owner, "Game Analysis", false);
@@ -110,9 +110,8 @@ public class GameAnalysisDialog extends JDialog {
         setLocationRelativeTo(owner);
     }
 
-    // ------------------------------------------------------------------------------------------
+
     //  layout
-    // ------------------------------------------------------------------------------------------
 
     private static JLabel accuracyBox(boolean white) {
         JLabel l = new JLabel("-", SwingConstants.CENTER);

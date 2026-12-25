@@ -45,7 +45,7 @@ public class GameAnlyser {
         }
     }
 
-    /* What the review says about one move of the game. */
+    // What the review says about one move of the game. 
     public static final class MoveReview {
         public final int ply;                 // 1 = White's first move
         public final boolean white;           // who played it
@@ -72,15 +72,15 @@ public class GameAnlyser {
             this.bestMove = bestMove;
         }
 
-        /* "12. Qe3" or "12... Nf6". */
+        // "12. Qe3" or "12... Nf6". 
         public String label() {
             return ((ply + 1) / 2) + (white ? ". " : "... ") + san;
         }
     }
 
-    /* The finished (or, while the analysis runs, partial) review of a game. */
+    // The finished (or, while the analysis runs, partial) review of a game. 
     public static final class GameReview {
-        /** Evaluation (centipawns, White's view) of the positions 0..n; n = number of moves analysed so far. */
+        // Evaluation (centipawns, White's view) of the positions 0..n; n = number of moves analysed so far. 
         public final List<Integer> evals = new ArrayList<>();
         public final List<MoveReview> moves = new ArrayList<>();
         public double whiteAccuracy = 100;
@@ -95,7 +95,7 @@ public class GameAnlyser {
             return n;
         }
 
-        /* A snapshot that can be read on another thread while the analysis goes on. */
+        // A snapshot that can be read on another thread while the analysis goes on. 
         public GameReview copy() {
             GameReview c = new GameReview();
             c.evals.addAll(evals);
@@ -106,14 +106,14 @@ public class GameAnlyser {
             return c;
         }
 
-        /* The chance (0..1) that White wins, as the graph shows it. */
+        // The chance (0..1) that White wins, as the graph shows it. 
         public double whiteShare(int position) {
             return winPercent(evals.get(position)) / 100.0;
         }
     }
 
     public interface Listener {
-        /** Called on the analysing thread after each position; {@code done} of {@code total} positions are searched. */
+        // Called on the analysing thread after each position; {@code done} of {@code total} positions are searched. 
         void onProgress(int done, int total, GameReview partial);
     }
 
@@ -154,13 +154,13 @@ public class GameAnlyser {
 
     //  winning chances and accuracy
 
-    /* Winning chances in percent (0..100) for White, from an evaluation in centipawns. */
+    // Winning chances in percent (0..100) for White, from an evaluation in centipawns. 
     public static double winPercent(int centipawns) {
         double cp = Math.max(-MATE, Math.min(MATE, centipawns));
         return 50.0 + 50.0 * (2.0 / (1.0 + Math.exp(-0.00368208 * cp)) - 1.0);
     }
 
-    /* Accuracy (0..100) of a move that lost {@code winLoss} percent of winning chances. */
+    // Accuracy (0..100) of a move that lost percent of winning chances. 
     public static double moveAccuracy(double winLoss) {
         double a = 103.1668 * Math.exp(-0.04354 * Math.max(0, winLoss)) - 3.1669;
         return Math.max(0, Math.min(100, a));
@@ -177,7 +177,7 @@ public class GameAnlyser {
         final Map<Move, Integer> lineEvals = new java.util.HashMap<>();
     }
 
-    /* Reviews the game. Blocks until finished (call it from a worker thread). */
+    // Reviews the game. Blocks until finished (call it from a worker thread).
     public GameReview review(Board start, List<Move> moves, List<String> sans, Listener listener) {
         cancelled = false;
 
@@ -229,7 +229,7 @@ public class GameAnlyser {
         return review;
     }
 
-    /* The old entry point: one line of text per move. */
+    // The old entry point: one line of text per move. 
     public List<String> analyzeGame(Board startingPosition, List<Move> moves) {
         GameReview review = review(startingPosition, moves, null, null);
         List<String> results = new ArrayList<>();
@@ -285,7 +285,7 @@ public class GameAnlyser {
         return p;
     }
 
-    /* The evaluation of a line, averaged with the same first move one depth earlier (never for mate scores). */
+    // The evaluation of a line, averaged with the same first move one depth earlier (never for mate scores). 
     private static int smoothed(ChessEngine.AnalysisLine line, List<ChessEngine.AnalysisLine> previous) {
         int now = lineEval(line);
         if (line.mateIn != 0 || line.pv.isEmpty()) {
@@ -399,7 +399,7 @@ public class GameAnlyser {
         return true;
     }
 
-    /* The only move (or nearly): every other move loses a lot of winning chances. */
+    // The only move (or nearly): every other move loses a lot of winning chances.
     private boolean isGreat(boolean white, PositionInfo pre, double moverBefore) {
         if (!pre.hasSecond) {
             return false;                                      // a single legal move is not a great move
@@ -448,7 +448,7 @@ public class GameAnlyser {
         return worst <= -2 && diff <= -2;
     }
 
-    /* Material of the mover minus the opponent's (pawn = 1, minor = 3, rook = 5, queen = 9). */
+    //Material of the mover minus the opponent's (pawn = 1, minor = 3, rook = 5, queen = 9).
     private static int material(Board b, boolean white) {
         int total = 0;
         for (int s = 0; s < 64; s++) {
@@ -493,7 +493,7 @@ public class GameAnlyser {
         return Math.round((arithmetic + harmonic) / 2.0 * 10.0) / 10.0;
     }
 
-    /* Counts of every class for the summary table. */
+    // Counts of every class for the summary table. 
     public static Map<MoveClass, Integer> summary(GameReview review, boolean white) {
         Map<MoveClass, Integer> map = new EnumMap<>(MoveClass.class);
         for (MoveClass c : MoveClass.values()) {

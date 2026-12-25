@@ -18,8 +18,8 @@ public class PgnDialog extends JDialog {
     private final JLabel message = new JLabel(" ");
 
     /*
-      @param onLoad     receives the parsed game when the user presses "Load"
-      @param onAnalysis receives the parsed game when the user presses "Analysis"
+       onLoad     receives the parsed game when the user presses "Load"
+       onAnalysis receives the parsed game when the user presses "Analysis"
      */
     public PgnDialog(Frame owner, Consumer<PgnGame> onLoad, Consumer<PgnGame> onAnalysis) {
         super(owner, "Load/Analyze PGN", true);

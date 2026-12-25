@@ -3,10 +3,10 @@ package com.chess.engine.ui;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * Vertical evaluation bar: the white part grows towards White's side of the board when
- * White is better and shrinks when Black is better. The number of the side that is
- * ahead is written at its end of the bar.
+/*
+  Vertical evaluation bar: the white part grows towards White's side of the board when
+  White is better and shrinks when Black is better. The number of the side that is
+  ahead is written at its end of the bar.
  */
 @SuppressWarnings("serial")
 public class EvalBar extends JPanel {
@@ -30,9 +30,9 @@ public class EvalBar extends JPanel {
         animator = new Timer(16, e -> step());
     }
 
-    /**
-     * @param whiteShare 0.0 (Black winning) .. 1.0 (White winning), 0.5 = equal
-     * @param text       evaluation shown on the bar, such as "+0.3" or "-M4"
+    /*
+       whiteShare 0.0 (Black winning) .. 1.0 (White winning), 0.5 = equal
+       text       evaluation shown on the bar, such as "+0.3" or "-M4"
      */
     public void setEvaluation(double whiteShare, String text) {
         target = Math.max(0.0, Math.min(1.0, whiteShare));
@@ -41,7 +41,7 @@ public class EvalBar extends JPanel {
         repaint();
     }
 
-    /** When the board is turned round, White is at the top of the bar. */
+    /* When the board is turned round, White is at the top of the bar. */
     public void setFlipped(boolean flipped) {
         this.flipped = flipped;
         repaint();

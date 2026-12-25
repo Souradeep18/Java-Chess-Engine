@@ -688,7 +688,6 @@ public class ChessFrame extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    // --- Piece Palette Generator ---
  // --- Piece Palette Generator ---
     private JPanel createPiecePalette(boolean isWhite) {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 4));
@@ -744,8 +743,8 @@ public class ChessFrame extends JFrame {
                     g.fillRect(0, h - 3, w, 3);
                     g.fillRect(0, 0, 3, h);
                     g.fillRect(w - 3, 0, 3, h);
-//                    g.setColor(Color.WHITE); // thin white line inside it
-//                    g.drawRect(3, 3, w - 7, h - 7);
+                   // g.setColor(Color.WHITE); // thin white line inside it
+                   //g.drawRect(3, 3, w - 7, h - 7);
                 } else {
                     g.setColor(new Color(120, 120, 120)); // same thin edge as the other buttons
                     g.drawRect(0, 0, w - 1, h - 1);
@@ -1327,7 +1326,7 @@ public class ChessFrame extends JFrame {
         });
     }
 
-    /** Shows one of the screens and highlights its navbar section. */
+    // Shows one of the screens and highlights its navbar section.
     private void showCard(String card, String section) {
         if (!CARD_ANALYSIS.equals(card) && knightsTour != null && knightsTour.isActive()) {
             knightsTour.cancel();
@@ -1367,7 +1366,7 @@ public class ChessFrame extends JFrame {
         knightsTour.start();
     }
 
-    /** Called when the knight's tour ends or is cancelled: bring the game back. */
+    // Called when the knight's tour ends or is cancelled: bring the game back.
     private void onKnightsTourClosed() {
         boardEditorButton.setEnabled(true);
         tourButton.setEnabled(true);
@@ -1529,7 +1528,7 @@ public class ChessFrame extends JFrame {
         label.setBorder(BorderFactory.createLineBorder(new Color(150, 150, 150)));
     }
 
-    /** +1.3 / -0.4 / 0.0 in pawns, or +M5 / -M5 when a forced mate has been found. */
+    // +1.3 / -0.4 / 0.0 in pawns, or +M5 / -M5 when a forced mate has been found.
     private String formatEval(ChessEngine.AnalysisLine line) {
         if (line.mateIn != 0) {
             return (line.mateIn > 0 ? "+M" : "-M") + Math.abs(line.mateIn);
@@ -1544,7 +1543,7 @@ public class ChessFrame extends JFrame {
         return String.format(java.util.Locale.ROOT, "%+.1f", pawns);
     }
 
-    /** Share of the bar that is white: 0.5 = equal, 1.0 = White is winning. */
+    // Share of the bar that is white: 0.5 = equal, 1.0 = White is winning.
     private double evalShare(ChessEngine.AnalysisLine line) {
         if (line.mateIn > 0) {
             return 1.0;
@@ -1863,9 +1862,9 @@ public class ChessFrame extends JFrame {
         dialog.setVisible(true);
     }
 
-    /**
-     * Replaces the move list by the game: the starting position of the game stays on the board and the
-     * moves can be walked through with "<" and ">".
+    /*
+      Replaces the move list by the game: the starting position of the game stays on the board and the
+      moves can be walked through with "<" and ">".
      */
     private void loadPgnGame(PgnGame game) {
         stopAnalysis();
@@ -1889,7 +1888,7 @@ public class ChessFrame extends JFrame {
         selectNode(rootNode);
     }
 
-    /** Loads the game and opens the review window (graph, accuracy, kinds of moves). */
+    /* Loads the game and opens the review window (graph, accuracy, kinds of moves). */
     private void analysePgnGame(PgnGame game) {
         loadPgnGame(game);
 
@@ -1978,7 +1977,7 @@ public class ChessFrame extends JFrame {
         }
     }
 
-    /** Shows the position after {@code ply} moves of the main line (0 = the start). */
+    // Shows the position after "ply" moves of the main line (0 = the start). 
     private void showMainLinePosition(int ply) {
         if (isEditorMode || rootNode == null) {
             return;
@@ -2146,10 +2145,10 @@ public class ChessFrame extends JFrame {
         return MoveGenerator.isSquareAttacked(board, kingSquare, !isWhite);
     }
 
-    /**
-     * Standard disambiguation for pieces of the same type that can legally reach the same square
-     * (knights, bishops, rooks, queens): the file if it is enough, else the rank, else both.
-     * Kings never need it, and pawn captures already carry their file.
+    /*
+      Standard disambiguation for pieces of the same type that can legally reach the same square
+      (knights, bishops, rooks, queens): the file if it is enough, else the rank, else both.
+      Kings never need it, and pawn captures already carry their file.
      */
     private String disambiguation(Board before, Move move) {
         char piece = before.getPiece(move.from);
@@ -2287,9 +2286,9 @@ public class ChessFrame extends JFrame {
         selectNode(findOrCreateChild(currentNode, before, after, move));
     }
 
-    /**
-     * Returns the child of {@code parent} that plays {@code move}, creating it when the move is
-     * new. Does not change the selected node.
+    /*
+      Returns the child of {@code parent} that plays {@code move}, creating it when the move is
+      new. Does not change the selected node.
      */
     private MoveNode findOrCreateChild(MoveNode parent, Board before, Board after, Move move) {
         String notation = createNotation(before, after, move,
@@ -2408,9 +2407,9 @@ public class ChessFrame extends JFrame {
         applyGameOverState(gameOver);
     }
 
-    /**
-     * Atomic chess: the game ends when a king is blown off, or on checkmate / stalemate.
-     * (The standard insufficient-material draws do not apply to atomic chess.)
+    /*
+      Atomic chess: the game ends when a king is blown off, or on checkmate / stalemate.
+      (The standard insufficient-material draws do not apply to atomic chess.)
      */
     private void updateAtomicStatus(Board board, boolean whiteToMove, boolean inCheck) {
         boolean gameOver = true;

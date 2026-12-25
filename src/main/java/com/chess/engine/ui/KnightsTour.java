@@ -405,9 +405,9 @@ public class KnightsTour {
         }
     }
 
-    /**
-     * Builds a closed tour that starts (and, after the 64th jump, ends) on {@code start}:
-     * 65 squares, the first and last being the start square.
+    /*
+      Builds a closed tour that starts (and, after the 64th jump, ends) on "start":
+      65 squares, the first and last being the start square.
      */
     private int[] buildTour(int start) {
         boolean swap = random.nextBoolean();

@@ -355,7 +355,7 @@ public class CoordinatesPanel extends JPanel {
 
     //  the board
 
-    /** Board with optional pieces, edge or per-square coordinates, a highlighted square and click support. */
+    /* Board with optional pieces, edge or per-square coordinates, a highlighted square and click support. */
     private static final class CoordBoard extends JComponent {
         private boolean whiteAtBottom = true;
         private String placement;

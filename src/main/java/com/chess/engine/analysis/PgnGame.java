@@ -43,7 +43,7 @@ public final class PgnGame {
         return v == null || v.trim().isEmpty() || v.equals("?") ? fallback : v;
     }
 
-    /** The position the game starts from (a copy, so callers may change it). */
+    // The position the game starts from (a copy, so callers may change it). 
     public Board getStartBoard() {
         return startBoard.copy();
     }
@@ -52,7 +52,7 @@ public final class PgnGame {
         return Collections.unmodifiableList(moves);
     }
 
-    /** The moves exactly as they were written in the PGN (without check signs and annotations). */
+    // The moves exactly as they were written in the PGN (without check signs and annotations).
     public List<String> getSans() {
         return Collections.unmodifiableList(sans);
     }
@@ -71,7 +71,6 @@ public final class PgnGame {
 
     /*
       A game that was played in the program rather than read from text (for example against the computer).
-      {@code sans} are the moves in algebraic notation; check signs are removed, as the parser does.
      */
     public static PgnGame of(Board startBoard, List<Move> moves, List<String> sans, Map<String, String> tags, String result) {
         if (moves == null || moves.isEmpty()) {
@@ -178,7 +177,7 @@ public final class PgnGame {
         return new PgnGame(tags, start, moves, sans, result);
     }
 
-    /* Removes comments, variations, NAGs and move numbers, leaving only the move tokens and the result. */
+    // Removes comments, variations, NAGs and move numbers, leaving only the move tokens and the result. */
     private static String stripAnnotations(String text) {
         StringBuilder out = new StringBuilder();
         int braces = 0;

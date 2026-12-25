@@ -54,7 +54,7 @@ public final class Themes {
         return new Color(r, g, b);
     }
 
-    /** The first one is the default. */
+    // The first one is the default.
     public static final List<BoardTheme> BOARDS = Collections.unmodifiableList(java.util.Arrays.asList(
             new BoardTheme("brown", "Brown", c(240, 217, 181), c(181, 136, 99)),
             new BoardTheme("green", "Green", c(238, 238, 210), c(118, 150, 86)),
@@ -94,13 +94,13 @@ public final class Themes {
 
         /*
           The classic set is the one the squares draw themselves (as text); every other set is painted
-          by {@link #paint}.
+          by  #paint.
          */
         public boolean isClassic() {
             return false;
         }
 
-        /*Paints {@code piece} (FEN letter, upper case = White) in the square x, y, size x size. */
+        /*Paints "piece" (FEN letter, upper case = White) in the square x, y, size x size. */
         public abstract void paint(Graphics2D g, char piece, int x, int y, int size);
 
         @Override

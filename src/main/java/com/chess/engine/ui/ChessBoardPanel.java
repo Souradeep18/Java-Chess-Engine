@@ -121,7 +121,7 @@ public class ChessBoardPanel extends JPanel {
         return squares[square].getBounds();
     }
 
-    /** Called by every square so the overlay stays visible whichever square repaints. */
+    /* Called by every square so the overlay stays visible whichever square repaints. */
     private void paintOverlay(Graphics2D g) {
         if (overlayPainter != null) {
             overlayPainter.paint(g, this);
@@ -282,8 +282,8 @@ public class ChessBoardPanel extends JPanel {
         rebuildGridLayout();
     }
 
-    /**
-     * Re-populates the GridLayout according to flip orientation.
+    /*
+      Re-populates the GridLayout according to flip orientation.
      */
     private void rebuildGridLayout() {
         removeAll();
@@ -373,9 +373,9 @@ public class ChessBoardPanel extends JPanel {
         }
     }
 
-    /**
-     * Plays (or, while the opponent is to move, queues as a premove) the move from the selected piece to a
-     * highlighted square. Used by clicking and by dropping a dragged piece.
+    /*
+      Plays (or, while the opponent is to move, queues as a premove) the move from the selected piece to a
+      highlighted square. Used by clicking and by dropping a dragged piece.
      */
     private void playSelected(int fromSquare, int square) {
         boolean asPremove = premoveMode();
@@ -509,7 +509,7 @@ public class ChessBoardPanel extends JPanel {
         if (was) repaint();
     }
 
-    /** The square under a point (panel coordinates), or -1. */
+    /* The square under a point (panel coordinates), or -1. */
     private int squareAt(Point p) {
         for (int sq = 0; sq < 64; sq++) {
             if (squares[sq].getBounds().contains(p)) {
@@ -531,9 +531,9 @@ public class ChessBoardPanel extends JPanel {
         return movesEnabled || premoveMode();
     }
 
-    /**
-     * The position moves are taken from: the board itself, or while premoving a copy in which the player is
-     * to move and the queued premoves have been played.
+    /*
+      The position moves are taken from: the board itself, or while premoving a copy in which the player is
+      to move and the queued premoves have been played.
      */
     private Board positionForMoves() {
         if (!premoveMode()) {
@@ -550,11 +550,11 @@ public class ChessBoardPanel extends JPanel {
         return v;
     }
 
-    /**
-     * The moves the player may choose from in {@code pos}. Normally the legal moves. While premoving, every
-     * piece may move as if the opponent's pieces (except the king) were not in the way: sliding pieces go
-     * past them, captures are allowed, pawns may push onto them, but never onto the player's own pieces.
-     * The king keeps to squares that are not attacked, so a premove never walks it into check.
+    /*
+      The moves the player may choose from in "pos". Normally the legal moves. While premoving, every
+      piece may move as if the opponent's pieces (except the king) were not in the way: sliding pieces go
+      past them, captures are allowed, pawns may push onto them, but never onto the player's own pieces.
+      The king keeps to squares that are not attacked, so a premove never walks it into check.
      */
     private List<Move> movesFor(Board pos) {
         List<Move> legal = MoveGenerator.generateLegalMoves(pos);
@@ -626,8 +626,8 @@ public class ChessBoardPanel extends JPanel {
         return all;
     }
 
-    /**
-     * Allows premoves for one colour (true = white, false = black); null switches them off. Clears the queue.
+    /*
+      Allows premoves for one colour (true = white, false = black); null switches them off. Clears the queue.
      */
     public void setPremoveSide(Boolean white) {
         premoveSide = white;
@@ -641,7 +641,7 @@ public class ChessBoardPanel extends JPanel {
         return !premoves.isEmpty();
     }
 
-    /** Removes and returns the oldest queued premove, or null. */
+    /* Removes and returns the oldest queued premove, or null. */
     public Move pollPremove() {
         if (premoves.isEmpty()) {
             return null;
@@ -696,8 +696,8 @@ public class ChessBoardPanel extends JPanel {
         return null;
     }
 
-    /**
-     * Prompts the player to select promotion piece option.
+    /*
+      Prompts the player to select promotion piece option.
      */
     private char promptPromotionPiece(boolean isWhite) {
         String[] options = {"Queen", "Rook", "Bishop", "Knight"};
@@ -773,8 +773,8 @@ public class ChessBoardPanel extends JPanel {
         return pieceEditListener;
     }
 
-    /**
-     * Accepts a single piece character dragged from the piece palette.
+    /*
+      Accepts a single piece character dragged from the piece palette.
      */
     private class SquareDropHandler extends TransferHandler {
 
@@ -829,7 +829,7 @@ public class ChessBoardPanel extends JPanel {
         refreshBoard();
     }
 
-    /** Highlights the squares of the last move (use -1, -1 to clear). */
+    /* Highlights the squares of the last move (use -1, -1 to clear). */
     public void setLastMove(int from, int to) {
         this.lastFrom = from;
         this.lastTo = to;
@@ -846,7 +846,7 @@ public class ChessBoardPanel extends JPanel {
         refreshBoard();
     }
 
-    /** Plays a legal move on this board from code (no "boardMove" event) and highlights it. */
+    /* Plays a legal move on this board from code (no "boardMove" event) and highlights it. */
     public void playMove(Move move) {
         MoveGenerator.makeMove(board, move);
         selectedSquare = -1;
@@ -970,7 +970,7 @@ public class ChessBoardPanel extends JPanel {
                 }
 
                 /*
-                 * Dot / Capture ring overlays
+                  Dot / Capture ring overlays
                  */
                 if (highlightedMoves.containsKey(square)) {
 
@@ -1248,8 +1248,8 @@ public class ChessBoardPanel extends JPanel {
     
     
 
-    /**
-     * Custom JButton that renders translucent dot/ring indicators for moves.
+    /*
+      Custom JButton that renders translucent dot/ring indicators for moves.
      */
     private static class SquareButton extends JButton {
 

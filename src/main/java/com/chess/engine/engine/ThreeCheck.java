@@ -19,10 +19,10 @@ public final class ThreeCheck {
     private ThreeCheck() {
     }
 
-    // ------------------------------------------------------------------ check tracking
+    // check tracking
 
-    /**
-     * Checks if the given side is currently in check on the board.
+    /*
+      Checks if the given side is currently in check on the board.
      */
     public static boolean isKingInCheck(Board board, boolean white) {
         int kingSq = findKing(board, white);
@@ -42,7 +42,7 @@ public final class ThreeCheck {
         return -1;
     }
 
-    // ------------------------------------------------------------------ move generation & results
+    // move generation & results
 
     public static List<Move> generateLegalMoves(Board board) {
         List<Move> legal = new ArrayList<>();

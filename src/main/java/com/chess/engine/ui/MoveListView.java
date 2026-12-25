@@ -5,7 +5,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Read-only, numbered two-column move list (dark style) used by the Play and Puzzle screens. */
+/* Read-only, numbered two-column move list (dark style) used by the Play and Puzzle screens. */
 @SuppressWarnings("serial")
 final class MoveListView extends JScrollPane {
 

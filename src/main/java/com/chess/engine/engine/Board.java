@@ -696,9 +696,9 @@ public class Board {
         }
     }
 
-    /**
-     * Castling: right still available, rook on its square, squares between empty,
-     * and the king neither in check nor passing through / landing on an attacked square.
+    /*
+      Castling: right still available, rook on its square, squares between empty,
+      and the king neither in check nor passing through / landing on an attacked square.
      */
     private void addCastlingMoves(int sq, List<Move> moves) {
         if (antiChess) return; // Castling disabled in Anti-Chess
@@ -762,8 +762,8 @@ public class Board {
         }
     }
 
-    /**
-     * Public static helper to check if a specific square is under attack by a given color.
+    /*
+      Public static helper to check if a specific square is under attack by a given color.
      */
     public static boolean isSquareAttacked(Board board, int targetSq, boolean byWhite) {
         return board.isSquareAttackedBy(targetSq, byWhite);

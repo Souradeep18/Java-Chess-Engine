@@ -34,12 +34,12 @@ public final class AtomicChess {
     private AtomicChess() {
     }
 
-    // ------------------------------------------------------------------ explosions
+    // explosions
 
-    /**
-     * Blows up the capture that just landed on {@code center}: removes the piece standing there (the
-     * capturer) and every non-pawn piece on the eight neighbouring squares. Castling rights that
-     * depended on a removed king or rook are cleared.
+    /*
+      Blows up the capture that just landed on {@code center}: removes the piece standing there (the
+      capturer) and every non-pawn piece on the eight neighbouring squares. Castling rights that
+      depended on a removed king or rook are cleared.
      */
     public static List<int[]> explode(Board board, int center) {
         List<int[]> removed = new ArrayList<>();
@@ -81,7 +81,7 @@ public final class AtomicChess {
         return removed;
     }
 
-    /** Puts back the pieces removed by {@link #explode(Board, int)}. */
+    // Puts back the pieces removed by {@link #explode(Board, int)}. 
     public static void restore(Board board, List<int[]> removed) {
         for (int[] entry : removed) {
             board.setPiece(entry[0], (char) entry[1]);
@@ -103,7 +103,7 @@ public final class AtomicChess {
         if (board.getPiece(63) != 'r') board.setBlackKingSideCastle(false);
     }
 
-    // ------------------------------------------------------------------ kings and checks
+    // kings and checks
 
     public static int findKing(Board board, boolean white) {
         char king = white ? 'K' : 'k';
@@ -115,7 +115,7 @@ public final class AtomicChess {
         return -1;
     }
 
-    /** True if that side's king has been blown off (or is missing). */
+    /* True if that side's king has been blown off (or is missing). */
     public static boolean hasLostKing(Board board, boolean white) {
         return findKing(board, white) == -1;
     }
@@ -129,9 +129,8 @@ public final class AtomicChess {
         return Math.abs(w % 8 - b % 8) <= 1 && Math.abs(w / 8 - b / 8) <= 1;
     }
 
-    /**
-     * Is the king in check? Kings never attack (they cannot capture), and while the two kings touch
-     * neither is in check.
+    /*
+      Is the king in check? Kings never attack (they cannot capture), and while the two kings touch neither is in check.
      */
     public static boolean isKingInCheck(Board board, boolean white) {
         int king = findKing(board, white);
@@ -144,7 +143,7 @@ public final class AtomicChess {
         return isSquareAttacked(board, king, !white);
     }
 
-    /** Is the square attacked by a pawn, knight, bishop, rook or queen of that colour? (Kings do not attack.) */
+    // Is the square attacked by a pawn, knight, bishop, rook or queen of that colour? (Kings do not attack.)
     public static boolean isSquareAttacked(Board board, int square, boolean byWhite) {
         int file = square % 8;
         int rank = square / 8;
@@ -194,10 +193,10 @@ public final class AtomicChess {
         return false;
     }
 
-    /**
-     * Is the position after a move legal for the side that made it?
-     * Own king must survive; if the enemy king was blown off the move is always legal (it wins);
-     * otherwise the own king must not be in check.
+    /*
+      Is the position after a move legal for the side that made it?
+      Own king must survive; if the enemy king was blown off the move is always legal (it wins);
+      otherwise the own king must not be in check.
      */
     public static boolean isMoverSafe(Board after, boolean moverWhite) {
         if (hasLostKing(after, moverWhite)) {
@@ -209,7 +208,7 @@ public final class AtomicChess {
         return !isKingInCheck(after, moverWhite);
     }
 
-    // ------------------------------------------------------------------ move generation / results (UI side)
+    // move generation / results (UI side)
 
     public static List<Move> generateLegalMoves(Board board) {
         List<Move> legal = new ArrayList<>();

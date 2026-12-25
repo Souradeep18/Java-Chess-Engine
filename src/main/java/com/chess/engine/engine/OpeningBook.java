@@ -56,7 +56,7 @@ public final class OpeningBook {
                 || b.isRacingKings() || b.isHorde() || b.isChess960());
     }
 
-    /** A book move for the position (chosen at random, weighted by how many lines use it), or null. */
+    // A book move for the position (chosen at random, weighted by how many lines use it), or null.
     public static Move probe(Board board) {
         ensureBuilt();
 
@@ -95,15 +95,15 @@ public final class OpeningBook {
         return moves.get(0);
     }
 
-    // ------------------------------------------------------------------
+    
 
-    /** Lines whose tail was dropped because of an illegal / mistyped move ("label: 'token' at ply n"). */
+    /* Lines whose tail was dropped because of an illegal / mistyped move ("label: 'token' at ply n"). */
     public static synchronized List<String> validate() {
         ensureBuilt();
         return new ArrayList<>(WARNINGS);
     }
 
-    /** Number of distinct positions stored. */
+    /* Number of distinct positions stored. */
     public static synchronized int positionCount() {
         ensureBuilt();
         return BOOK.size();
@@ -148,7 +148,7 @@ public final class OpeningBook {
         }
     }
 
-    /** Reduces a row of any accepted format to its move text ("" for blank / comment / header rows). */
+    /* Reduces a row of any accepted format to its move text ("" for blank / comment / header rows). */
     private static String extractMoves(String row) {
         String s = row.replaceAll("^\\s*#.*$", "").replaceAll("\\s#.*$", "").trim();
         if (s.isEmpty()) {
@@ -226,7 +226,7 @@ public final class OpeningBook {
         return Character.toUpperCase(p);
     }
 
-    /** Pieces, side to move and castling rights (en passant is left out on purpose). */
+    /* Pieces, side to move and castling rights (en passant is left out on purpose). */
     private static String key(Board b) {
         StringBuilder sb = new StringBuilder(72);
         for (int sq = 0; sq < 64; sq++) {

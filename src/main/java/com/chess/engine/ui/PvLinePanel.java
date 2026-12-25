@@ -20,7 +20,7 @@ import java.util.List;
 @SuppressWarnings("serial")
 public class PvLinePanel extends JComponent {
 
-    /** One move of the line, together with the position that arises after it. */
+    // One move of the line, together with the position that arises after it.
     public static final class Step {
         public final String number;   // "6." / "6..." / "" (nothing in front of this move)
         public final String san;      // "Bd3"
@@ -116,7 +116,7 @@ public class PvLinePanel extends JComponent {
         return steps;
     }
 
-    /** Replaces the moves shown (null or empty clears the line). */
+    /* Replaces the moves shown (null or empty clears the line). */
     public void setSteps(List<Step> newSteps) {
         int previousHover = hoverIndex;
 

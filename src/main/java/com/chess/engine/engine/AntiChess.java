@@ -30,8 +30,8 @@ public final class AntiChess {
         return true;
     }
 
-    /**
-     * Anti-Chess evaluation function: Having FEWER pieces gives a higher positional score.
+    /*
+      Anti-Chess evaluation function: Having FEWER pieces gives a higher positional score.
      */
     public static int evaluate(Board board) {
         int whiteMaterial = 0;
@@ -65,10 +65,10 @@ public final class AntiChess {
         }
     }
 
-    // ------------------------------------------------------------------ move generation & mandatory captures
+    // move generation & mandatory captures
 
-    /**
-     * Filters pseudo-legal or legal moves to enforce mandatory captures.
+    /*
+      Filters pseudo-legal or legal moves to enforce mandatory captures.
      */
     public static List<Move> filterMandatoryCaptures(Board board, List<Move> moves) {
         List<Move> captures = new ArrayList<>();

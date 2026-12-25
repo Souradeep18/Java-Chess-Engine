@@ -42,7 +42,7 @@ public class ChessUtil {
         return fallback;
     }
 
-    /** The legal move that turns {@code before} into {@code after}, or null. */
+    /* The legal move that turns {@code before} into {@code after}, or null. */
     static Move findMoveBetween(Board before, Board after) {
         String target = placementAndSide(after.toFEN());
         for (Move m : MoveGenerator.generateLegalMoves(before)) {

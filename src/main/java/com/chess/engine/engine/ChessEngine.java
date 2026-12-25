@@ -389,11 +389,13 @@ public class ChessEngine {
     }
 
     
-     /* Strength levels (1..8) for playing against people. Level 8 is the full engine.
+     /* 
+      Strength levels (1..8) for playing against people. Level 8 is the full engine.
      Levels 1..7 search to a limited depth (always with the quiescence search, so pieces are never
      left hanging) and then choose, with a weighted random draw, among the root moves that score
      within a small margin of the best one.  The margin is always far below the value of a minor
-     piece, so a weak level can play inaccurately but never gives a piece away to a 1-2 move tactic.*/
+     piece, so a weak level can play inaccurately but never gives a piece away to a 1-2 move tactic.
+     */
 
     public static final int LEVELS = 8;
     private static final int[] LEVEL_DEPTH  = {0, 3, 4, 5, 6, 8, 10, 13, 24};
@@ -522,7 +524,7 @@ public class ChessEngine {
         return pool.get(pool.size() - 1).move;
     }
 
-    /** Pure-material capture search, used only by the weak-level safety net. */
+    // Pure-material capture search, used only by the weak-level safety net. 
     private int materialQuiescence(Board b, int alpha, int beta, int depth) {
         int stand = positionEval.quickMaterial(b) * (b.isWhiteToMove() ? 1 : -1);
         if (stand >= beta) return stand;
@@ -1158,8 +1160,8 @@ public class ChessEngine {
     private final int[] clockAt = new int[PATH_SIZE + 2];
     private static final int CLOCK_DIV = 200;
 
-    /** Evaluation drained by the number of reversible plies played so far: when ahead, shuffling loses
-     *  value and irreversible progress (pawn moves, trades) is preferred; when behind it is the reverse. */
+    /* Evaluation drained by the number of reversible plies played so far: when ahead, shuffling loses
+       value and irreversible progress (pawn moves, trades) is preferred; when behind it is the reverse. */
     private int evaluate(Board board, int ply) {
         int v = evaluate(board);
         int clk = clockAt[ply];
@@ -1587,7 +1589,7 @@ public class ChessEngine {
             return Character.isUpperCase(c) ? t : -t;
         }
 
-        /* Plain material balance (white minus black); used by the weak-level safety net. */
+        // Plain material balance (white minus black); used by the weak-level safety net. 
         int quickMaterial(Board board) {
             int m = 0;
             for (int s = 0; s < 64; s++) {
